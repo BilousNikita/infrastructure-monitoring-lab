@@ -38,6 +38,22 @@ services:
     depends_on:
       - prometheus
     restart: unless-stopped
+  
+  alertmanager:
+    image: prom/alertmanager:v0.35.1
+    container_name: alertmanager
+    command:
+      - --config.file=/etc/alertmanager/alertmanager.yml
+    volumes:
+      - ./alertmanager/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
+    ports:
+      - "127.0.0.1:9093:9093"
+    restart: unless-stopped
+
+  alert-receiver:
+    build: ./alert-receiver
+    container_name: alert-receiver
+    restart: unless-stopped
 
 volumes:
   prometheus-data:
