@@ -55,6 +55,25 @@ services:
     container_name: alert-receiver
     restart: unless-stopped
 
+  demo-app:
+    build: ./demo-app
+    container_name: demo-app
+    environment:
+      DEMO_FAIL: ${DEMO_FAIL:-0}
+      DEMO_DELAY: ${DEMO_DELAY:-0}
+    ports:
+      - "127.0.0.1:8000:8000"
+    restart: unless-stopped
+
+  blackbox-exporter:
+    image: prom/blackbox-exporter:v0.30.0
+    container_name: blackbox-exporter
+    command:
+      - --config.file=/etc/blackbox/blackbox.yml
+    volumes:
+      - ./blackbox/blackbox.yml:/etc/blackbox/blackbox.yml:ro
+    restart: unless-stopped
+
 volumes:
   prometheus-data:
   grafana-data:
