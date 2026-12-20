@@ -127,7 +127,7 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "max((1 - node_filesystem_avail_bytes{fstype!~\"tmpfs|overlay|squashfs\"} / node_filesystem_size_bytes{fstype!~\"tmpfs|overlay|squashfs\"}) * 100)"
+          "expr": "max((1 - node_filesystem_avail_bytes{fstype!~\"tmpfs|overlay|squashfs|virtiofs.*|fakeowner\"} / node_filesystem_size_bytes{fstype!~\"tmpfs|overlay|squashfs|virtiofs.*|fakeowner\"}) * 100)"
         }
       ],
       "fieldConfig": {
@@ -229,7 +229,7 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "(1 - node_filesystem_avail_bytes{fstype!~\"tmpfs|overlay|squashfs\"} / node_filesystem_size_bytes{fstype!~\"tmpfs|overlay|squashfs\"}) * 100",
+          "expr": "(1 - node_filesystem_avail_bytes{fstype!~\"tmpfs|overlay|squashfs|virtiofs.*|fakeowner\"} / node_filesystem_size_bytes{fstype!~\"tmpfs|overlay|squashfs|virtiofs.*|fakeowner\"}) * 100",
           "legendFormat": "{{mountpoint}}"
         }
       ],
