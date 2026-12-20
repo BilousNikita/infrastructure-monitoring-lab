@@ -29,7 +29,7 @@ groups:
           description: "Only {{ $value | printf \"%.1f\" }}% of memory is available (below 10%)."
 
       - alert: HostDiskSpaceLow
-        expr: (node_filesystem_avail_bytes{fstype!~"tmpfs|overlay|squashfs"} / node_filesystem_size_bytes{fstype!~"tmpfs|overlay|squashfs"} * 100 < 15) and on (instance, device, mountpoint) node_filesystem_readonly == 0
+        expr: (node_filesystem_avail_bytes{fstype!~"tmpfs|overlay|squashfs|virtiofs.*|fakeowner"} / node_filesystem_size_bytes{fstype!~"tmpfs|overlay|squashfs|virtiofs.*|fakeowner"} * 100 < 15) and on (instance, device, mountpoint) node_filesystem_readonly == 0
         for: 5m
         labels:
           severity: warning
