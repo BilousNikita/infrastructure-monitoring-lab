@@ -33,15 +33,15 @@ start_demo_app() {
 case "${1:-}" in
   service-down)
     docker compose stop demo-app
-    echo "demo-app stopped. Expect ServiceProbeFailed and TargetDown in about 1-2 minutes."
+    echo "demo-app stopped. Expect ServiceProbeFailed and TargetDown in about 1 minute."
     ;;
   service-error)
     start_demo_app 1 0
-    echo "demo-app /health now returns 500. Expect ServiceProbeFailed in about 1-2 minutes."
+    echo "demo-app /health now returns 500. Expect ServiceProbeFailed in about 1 minute."
     ;;
   slow)
     start_demo_app 0 2
-    echo "demo-app now answers in 2 seconds. Expect ServiceSlowResponse in about 2-3 minutes."
+    echo "demo-app now answers in 2 seconds. Expect ServiceSlowResponse in about 1-2 minutes."
     ;;
   cpu)
     docker run -d --rm --name sim-cpu busybox:1.37 sh -c \
@@ -53,7 +53,7 @@ case "${1:-}" in
     docker rm -f sim-cpu >/dev/null 2>&1 || true
     start_demo_app 0 0
     docker compose start node-exporter
-    echo "Everything restored. Resolved notifications arrive within about 5 minutes."
+    echo "Everything restored. Resolved notifications arrive within about 1 minute."
     ;;
   status)
     docker compose ps

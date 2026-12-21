@@ -9,6 +9,7 @@ groups:
         annotations:
           summary: "Target {{ $labels.job }} ({{ $labels.instance }}) is down"
           description: "Prometheus could not scrape {{ $labels.instance }} for more than 30 seconds."
+          runbook_url: "https://github.com/BilousNikita/infrastructure-monitoring-lab/blob/main/docs/runbooks/target-down.md"
 
       - alert: HostHighCpu
         expr: 100 - avg by (instance) (rate(node_cpu_seconds_total{mode="idle"}[2m])) * 100 > 85
@@ -18,6 +19,7 @@ groups:
         annotations:
           summary: "High CPU usage on {{ $labels.instance }}"
           description: "CPU usage is {{ $value | printf \"%.1f\" }}% (above 85%) for 5 minutes."
+          runbook_url: "https://github.com/BilousNikita/infrastructure-monitoring-lab/blob/main/docs/runbooks/host-high-cpu.md"
 
       - alert: HostLowMemory
         expr: node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes * 100 < 10
@@ -27,6 +29,7 @@ groups:
         annotations:
           summary: "Low available memory on {{ $labels.instance }}"
           description: "Only {{ $value | printf \"%.1f\" }}% of memory is available (below 10%)."
+          runbook_url: "https://github.com/BilousNikita/infrastructure-monitoring-lab/blob/main/docs/runbooks/host-low-memory.md"
 
       - alert: HostDiskSpaceLow
         expr: (node_filesystem_avail_bytes{fstype!~"tmpfs|overlay|squashfs|virtiofs.*|fakeowner"} / node_filesystem_size_bytes{fstype!~"tmpfs|overlay|squashfs|virtiofs.*|fakeowner"} * 100 < 15) and on (instance, device, mountpoint) node_filesystem_readonly == 0
@@ -36,3 +39,4 @@ groups:
         annotations:
           summary: "Low disk space on {{ $labels.instance }} ({{ $labels.mountpoint }})"
           description: "Only {{ $value | printf \"%.1f\" }}% free on {{ $labels.mountpoint }} (below 15%)."
+          runbook_url: "https://github.com/BilousNikita/infrastructure-monitoring-lab/blob/main/docs/runbooks/host-disk-space-low.md"
