@@ -14,11 +14,15 @@ log = logging.getLogger("alert-receiver")
 
 def format_alert(channel, alert):
     labels = alert.get("labels", {})
-    summary = alert.get("annotations", {}).get("summary", "")
-    return (
+    annotations = alert.get("annotations", {})
+    line = (
         f"[{channel.upper()}] {alert.get('status', 'unknown').upper()} "
-        f"{labels.get('alertname', '?')} instance={labels.get('instance', '?')} - {summary}"
+        f"{labels.get('alertname', '?')} instance={labels.get('instance', '?')} "
+        f"- {annotations.get('summary', '')}"
     )
+    if alert.get("status") == "firing" and annotations.get("runbook_url"):
+        line += f" | runbook: {annotations['runbook_url']}"
+    return line
 
 
 class Handler(BaseHTTPRequestHandler):

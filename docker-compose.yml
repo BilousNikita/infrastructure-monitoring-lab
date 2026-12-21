@@ -53,11 +53,13 @@ services:
   alert-receiver:
     build: ./alert-receiver
     container_name: alert-receiver
+    init: true
     restart: unless-stopped
 
   demo-app:
     build: ./demo-app
     container_name: demo-app
+    init: true
     environment:
       DEMO_FAIL: ${DEMO_FAIL:-0}
       DEMO_DELAY: ${DEMO_DELAY:-0}
