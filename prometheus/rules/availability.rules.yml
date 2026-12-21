@@ -3,18 +3,18 @@ groups:
     rules:
       - alert: ServiceProbeFailed
         expr: probe_success == 0
-        for: 1m
+        for: 30s
         labels:
           severity: critical
         annotations:
           summary: "Health check failed for {{ $labels.instance }}"
-          description: "The Blackbox Exporter probe to {{ $labels.instance }} has been failing for more than 1 minute."
+          description: "The Blackbox Exporter probe to {{ $labels.instance }} has been failing for more than 30 seconds."
 
       - alert: ServiceSlowResponse
         expr: probe_duration_seconds > 1 and on (instance, job) probe_success == 1
-        for: 2m
+        for: 1m
         labels:
           severity: warning
         annotations:
           summary: "Slow response from {{ $labels.instance }}"
-          description: "The health check takes {{ $value | printf \"%.2f\" }}s (above 1s) for 2 minutes."
+          description: "The health check takes {{ $value | printf \"%.2f\" }}s (above 1s) for 1 minute."
