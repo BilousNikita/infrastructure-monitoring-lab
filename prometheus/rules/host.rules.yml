@@ -3,12 +3,12 @@ groups:
     rules:
       - alert: TargetDown
         expr: up == 0
-        for: 1m
+        for: 30s
         labels:
           severity: critical
         annotations:
           summary: "Target {{ $labels.job }} ({{ $labels.instance }}) is down"
-          description: "Prometheus could not scrape {{ $labels.instance }} for more than 1 minute."
+          description: "Prometheus could not scrape {{ $labels.instance }} for more than 30 seconds."
 
       - alert: HostHighCpu
         expr: 100 - avg by (instance) (rate(node_cpu_seconds_total{mode="idle"}[2m])) * 100 > 85
