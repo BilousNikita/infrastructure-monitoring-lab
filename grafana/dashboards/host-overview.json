@@ -117,7 +117,7 @@
     {
       "id": 3,
       "type": "gauge",
-      "title": "Disk usage (fullest filesystem)",
+      "title": "Disk usage (fullest writable disk)",
       "gridPos": {
         "x": 16,
         "y": 0,
@@ -127,7 +127,7 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "max((1 - node_filesystem_avail_bytes{fstype!~\"tmpfs|overlay|squashfs|virtiofs.*|fakeowner\"} / node_filesystem_size_bytes{fstype!~\"tmpfs|overlay|squashfs|virtiofs.*|fakeowner\"}) * 100)"
+          "expr": "max(max by (device) (((1 - node_filesystem_avail_bytes{fstype!~\"tmpfs|overlay|squashfs|virtiofs.*|fakeowner\"} / node_filesystem_size_bytes{fstype!~\"tmpfs|overlay|squashfs|virtiofs.*|fakeowner\"}) * 100) and on (instance, device, mountpoint) node_filesystem_readonly == 0))"
         }
       ],
       "fieldConfig": {
@@ -219,7 +219,7 @@
     {
       "id": 6,
       "type": "timeseries",
-      "title": "Disk usage by mount point",
+      "title": "Disk usage by device",
       "gridPos": {
         "x": 0,
         "y": 14,
@@ -229,8 +229,8 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "(1 - node_filesystem_avail_bytes{fstype!~\"tmpfs|overlay|squashfs|virtiofs.*|fakeowner\"} / node_filesystem_size_bytes{fstype!~\"tmpfs|overlay|squashfs|virtiofs.*|fakeowner\"}) * 100",
-          "legendFormat": "{{mountpoint}}"
+          "expr": "max by (device) (((1 - node_filesystem_avail_bytes{fstype!~\"tmpfs|overlay|squashfs|virtiofs.*|fakeowner\"} / node_filesystem_size_bytes{fstype!~\"tmpfs|overlay|squashfs|virtiofs.*|fakeowner\"}) * 100) and on (instance, device, mountpoint) node_filesystem_readonly == 0)",
+          "legendFormat": "{{device}}"
         }
       ],
       "fieldConfig": {
