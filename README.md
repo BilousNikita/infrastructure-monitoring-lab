@@ -135,7 +135,7 @@ so a flapping service does not flood the on-call person.
 ## Problems found while building it
 
 Testing on different machines turned up real problems. Each one was traced with
-Prometheus queries or logs and fixed in its own pull request:
+Prometheus queries or logs and fixed through a pull request:
 
 1. **False disk alert on Windows.** HostDiskSpaceLow fired on a read-only WSL2 mount
    that always reports 0 bytes free. Confirmed with `node_filesystem_readonly == 1`;
@@ -149,7 +149,7 @@ Prometheus queries or logs and fixed in its own pull request:
 4. **Exit code 137 on every restart.** The Python services ran as PID 1 and ignored SIGTERM,
    so Docker killed them after 10 seconds. `init: true` adds tini as PID 1 to forward signals.
 
-The fixed cases are covered by alert rule unit tests, so they cannot come back unnoticed.
+The three false alerts (1–3) are covered by alert rule unit tests, so they cannot come back unnoticed.
 
 ## Tests and CI
 
